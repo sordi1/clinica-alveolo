@@ -1,0 +1,66 @@
+/* Conversa estilo WhatsApp, nas cores do tema */
+.phone {
+  --wa-out: var(--color-accent-soft);
+  display: grid; grid-template-rows: auto 1fr auto; width: 100%; max-width: 400px; height: min(720px, 82svh);
+  border-radius: 28px; overflow: hidden; background: var(--color-paper-2); box-shadow: var(--shadow-lift), 0 0 0 1px var(--color-rule);
+}
+.phone--compact { height: min(600px, 78svh); }
+.phone__head { display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); background: var(--color-accent-deep); color: var(--color-accent-ink); }
+.phone__avatar {
+  display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 50%;
+  background: var(--color-accent-soft); color: var(--color-accent-deep); font: 700 var(--text-md) var(--font-display);
+}
+.phone__who { display: grid; min-width: 0; flex: 1; line-height: 1.25; }
+.phone__who strong { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.phone__who small { font-size: var(--text-xs); color: color-mix(in oklab, var(--color-accent-ink) 80%, transparent); }
+.phone__head .tag { background: color-mix(in oklab, var(--glint) 18%, transparent); color: var(--color-accent-ink); }
+
+.phone__chat {
+  overflow-y: auto; overscroll-behavior: contain; padding: var(--space-md) var(--space-sm) var(--space-lg);
+  display: flex; flex-direction: column; gap: var(--space-xs);
+  background: var(--paper-grain), linear-gradient(var(--color-paper-2), var(--color-paper-3));
+}
+.phone__day { align-self: center; padding: var(--space-3xs) var(--space-xs); border-radius: 8px; background: var(--glint); color: var(--color-muted); font-size: var(--text-xs); box-shadow: 0 1px 1px color-mix(in oklab, var(--color-ink) 8%, transparent); }
+
+.bubble-row { display: grid; gap: var(--space-2xs); }
+.bubble-row--user { justify-items: end; }
+.bubble-row--bot { justify-items: start; }
+.bubble {
+  position: relative; max-width: 86%; padding: var(--space-xs) var(--space-sm) var(--space-md); border-radius: 10px; font-size: 0.9375rem; line-height: 1.4;
+  box-shadow: 0 1px 1px color-mix(in oklab, var(--color-ink) 10%, transparent); animation: pop var(--dur-short) var(--ease-out) both;
+}
+.bubble p { white-space: pre-line; overflow-wrap: anywhere; min-width: 0; }
+.bubble--bot { background: var(--glint); border-top-left-radius: 2px; }
+.bubble--user { background: var(--wa-out); border-top-right-radius: 2px; }
+.bubble--booked { box-shadow: 0 0 0 1.5px var(--color-accent), 0 1px 1px color-mix(in oklab, var(--color-ink) 10%, transparent); }
+.bubble__time { position: absolute; right: 8px; bottom: 3px; font-size: 0.6875rem; color: var(--color-muted); }
+.bubble__read { color: var(--color-accent); }
+@keyframes pop { from { opacity: 0; transform: translateY(4px) scale(0.98); } }
+
+.bubble__options { display: flex; flex-wrap: wrap; gap: var(--space-xs); max-width: 92%; }
+.quick {
+  min-height: 40px; padding: var(--space-xs) var(--space-sm); border: 0; border-radius: var(--radius-pill); cursor: pointer;
+  background: var(--glint); color: var(--color-accent-deep); font: 500 var(--text-sm) var(--font-body);
+  box-shadow: 0 0 0 1px var(--color-rule), 0 1px 1px color-mix(in oklab, var(--color-ink) 8%, transparent);
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.quick:hover { background: var(--color-accent-soft); }
+.quick:active { transform: scale(0.97); }
+.quick:disabled { background: var(--color-paper-3); color: var(--color-muted); box-shadow: none; cursor: not-allowed; }
+
+.bubble--typing { display: flex; gap: var(--space-2xs); padding: var(--space-sm) var(--space-md); }
+.bubble--typing span { width: 7px; height: 7px; border-radius: 50%; background: var(--color-muted); animation: blink 1s var(--ease-in-out) infinite; }
+.bubble--typing span:nth-child(2) { animation-delay: 0.15s; }
+.bubble--typing span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes blink { 50% { opacity: 0.3; transform: translateY(-2px); } }
+
+.phone__compose { display: flex; gap: var(--space-xs); padding: var(--space-xs); background: var(--color-paper-3); padding-bottom: calc(var(--space-xs) + env(safe-area-inset-bottom)); }
+.phone__input { flex: 1; min-width: 0; height: 44px; padding: 0 var(--space-md); border: 1px solid var(--color-muted); border-radius: var(--radius-pill); background: var(--glint); color: var(--color-ink); font-size: 16px; }
+.phone__input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 0; }
+.phone__send {
+  display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 0; border-radius: 50%; cursor: pointer;
+  background: var(--color-accent); color: var(--color-accent-ink); transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.phone__send:hover { background: var(--color-accent-deep); }
+.phone__send:active { transform: scale(0.94); }
+.phone__send:disabled { background: var(--color-paper-2); color: var(--color-muted); box-shadow: inset 0 0 0 1px var(--color-rule); cursor: not-allowed; }
