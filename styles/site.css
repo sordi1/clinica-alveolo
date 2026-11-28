@@ -209,3 +209,8 @@
   .demo-badge p { display: none; }
   .demo-badge__close { top: 50%; transform: translateY(-50%); }
 }
+
+.demo-badge--min { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 40px; border-radius: var(--radius-pill); padding: 0 var(--space-md); animation-delay: 1s; }
+.demo-badge--min:hover { background: var(--color-ink-2); }
+.demo-badge__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent-soft); box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent-soft) 30%, transparent); }
+@media (max-width: 40rem) { .demo-badge--min { padding: 0 var(--space-sm); font-size: 0.75rem; } }

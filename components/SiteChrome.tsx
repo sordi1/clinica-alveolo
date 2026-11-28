@@ -84,13 +84,14 @@ export function SiteFooter() {
 
 /** Selo discreto de demonstração, no canto da tela, com atalhos para as outras partes. */
 export function DemoBadge() {
-  const [open, setOpen] = useState(true);
-  useEffect(() => {
-    try { if (sessionStorage.getItem("demo-badge") === "0") setOpen(false); } catch { /* sem armazenamento */ }
-  }, []);
-  const close = () => { setOpen(false); try { sessionStorage.setItem("demo-badge", "0"); } catch { /* ok */ } };
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
   if (!open) {
-    return <button type="button" className="demo-badge demo-badge--min" onClick={() => setOpen(true)} aria-label="Abrir menu da demonstração">Demo</button>;
+    return (
+      <button type="button" className="demo-badge demo-badge--min" onClick={() => setOpen(true)} aria-expanded="false">
+        <span className="demo-badge__dot" aria-hidden="true" />Demonstração: painel e chat com IA
+      </button>
+    );
   }
   return (
     <aside className="demo-badge" aria-label="Demonstração">
