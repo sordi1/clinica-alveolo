@@ -81,7 +81,7 @@ export function Organiser({ onPick }: { onPick: (p: Pick) => void }) {
 
 type Done = { name: string; start: string; serviceId: string; dentistId: string };
 
-export function BookingDesk({ pick, onPicked }: { pick: Pick | null; onPicked?: () => void }) {
+export function BookingDesk({ pick, onPicked, preset }: { pick: Pick | null; onPicked?: () => void; preset?: { serviceId: string; n: number } | null }) {
   const db = useDb();
   const days = useMemo(() => openDays(12), []);
   const [serviceId, setServiceId] = useState("avaliacao");
@@ -94,6 +94,14 @@ export function BookingDesk({ pick, onPicked }: { pick: Pick | null; onPicked?: 
   const [done, setDone] = useState<Done | null>(null);
   const nameRef = useRef<HTMLInputElement>(null);
   const phoneRef = useRef<HTMLInputElement>(null);
+
+  // atendimento escolhido num card de tratamento
+  useEffect(() => {
+    if (!preset) return;
+    setServiceId(preset.serviceId);
+    setSlot(null);
+    setDone(null);
+  }, [preset]);
 
   // horário escolhido no organizador do topo
   useEffect(() => {
@@ -273,14 +281,14 @@ export function BookingDesk({ pick, onPicked }: { pick: Pick | null; onPicked?: 
 }
 
 /** Topo do site: o próximo horário livre em destaque e mais três opções. */
-export function NextSlotCard({ onPick }: { onPick: (p: Pick) => void }) {
+export function NextSlotCard({ onPick, className = "" }: { onPick: (p: Pick) => void; className?: string }) {
   const db = useDb();
   const slots = useMemo(() => (db ? nextFreeSlots("avaliacao", db.appointments, 4, 2) : []), [db]);
   const [first, ...rest] = slots;
   const pick = (s: Slot) => onPick({ serviceId: "avaliacao", start: s.start.toISOString(), dentistId: s.dentistId });
 
   return (
-    <div className="nextcard label" aria-busy={!db}>
+    <div className={`nextcard label ${className}`} aria-busy={!db}>
       <p className="nextcard__kicker">Próximo horário livre</p>
       {!db ? (
         <>

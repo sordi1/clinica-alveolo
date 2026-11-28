@@ -134,3 +134,7 @@ supabase/functions/   whatsapp, reminders e o código compartilhado
 - Edge Functions checadas com `deno check`.
 
 O webhook real do WhatsApp e o lembrete dependem das suas credenciais da Meta e ainda não foram executados contra a API da Meta.
+
+## Fotos
+
+As fotos do site são do Unsplash (licença gratuita, uso comercial permitido) e ficam listadas em `lib/photos.ts`. Para um cliente real, troque pelos arquivos da clínica, principalmente os retratos da equipe.
