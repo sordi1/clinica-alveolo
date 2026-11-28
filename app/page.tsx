@@ -5,7 +5,7 @@ import Link from "next/link";
 import "@/styles/site.css";
 import "@/styles/chat.css";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
-import { BookingDesk, Organiser, type Pick } from "@/components/Booking";
+import { BookingDesk, NextSlotCard, type Pick } from "@/components/Booking";
 import { ChatPhone } from "@/components/ChatPhone";
 
 export default function Site() {
@@ -32,9 +32,10 @@ export default function Site() {
                 <a className="btn btn--primary" href="#agendar">Ver todos os horários</a>
                 <a className="btn" href="#whatsapp">Conversar no WhatsApp</a>
               </div>
+              <p className="hero__note">A primeira avaliação não tem custo.</p>
             </div>
             <div className="hero__tray">
-              <Organiser onPick={choose} />
+              <NextSlotCard onPick={choose} />
             </div>
           </div>
         </section>

@@ -2,8 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { SERVICES, dentistById, serviceById, OPENING } from "@/lib/clinic";
-import { addDays, cap, fmtDayMonthShort, fmtTime, fmtWeekdayShort, isoDate, relativeDay, sameDay, startOfDay } from "@/lib/dates";
-import { freeSlotsForDay, type Slot } from "@/lib/slots";
+import { addDays, cap, fmtDayMonth, fmtWeekday, fmtDayMonthShort, fmtTime, fmtWeekdayShort, isoDate, relativeDay, sameDay, startOfDay } from "@/lib/dates";
+import { freeSlotsForDay, nextFreeSlots, type Slot } from "@/lib/slots";
 import { store, useDb } from "@/lib/store";
 
 export interface Pick {
@@ -269,5 +269,55 @@ export function BookingDesk({ pick, onPicked }: { pick: Pick | null; onPicked?: 
         {errors.form && <p className="field-error" role="alert">{errors.form}</p>}
       </div>
     </form>
+  );
+}
+
+/** Topo do site: o próximo horário livre em destaque e mais três opções. */
+export function NextSlotCard({ onPick }: { onPick: (p: Pick) => void }) {
+  const db = useDb();
+  const slots = useMemo(() => (db ? nextFreeSlots("avaliacao", db.appointments, 4, 2) : []), [db]);
+  const [first, ...rest] = slots;
+  const pick = (s: Slot) => onPick({ serviceId: "avaliacao", start: s.start.toISOString(), dentistId: s.dentistId });
+
+  return (
+    <div className="nextcard label" aria-busy={!db}>
+      <p className="nextcard__kicker">Próximo horário livre</p>
+      {!db ? (
+        <>
+          <span className="skeleton nextcard__sk nextcard__sk--big" />
+          <span className="skeleton nextcard__sk" />
+          <span className="skeleton nextcard__sk nextcard__sk--btn" />
+        </>
+      ) : !first ? (
+        <p className="nextcard__empty">A agenda das próximas semanas está cheia. Fale com a gente pelo WhatsApp.</p>
+      ) : (
+        <>
+          <p className="nextcard__when">
+            <span className="nextcard__day">
+              {cap(sameDay(first.start, new Date()) || sameDay(first.start, addDays(new Date(), 1)) ? relativeDay(first.start) : fmtWeekday.format(first.start).replace("-feira", ""))}
+              <small>{fmtDayMonth.format(first.start)}</small>
+            </span>
+            <span className="nextcard__time time">{fmtTime.format(first.start)}</span>
+          </p>
+          <p className="nextcard__what">Avaliação com {dentistById(first.dentistId)?.name}</p>
+          <button type="button" className="btn btn--primary nextcard__cta" onClick={() => pick(first)}>
+            Marcar este horário
+          </button>
+          {rest.length > 0 && (
+            <div className="nextcard__more">
+              <p>Outras opções</p>
+              <div className="nextcard__keys">
+                {rest.map((s) => (
+                  <button key={s.start.toISOString()} type="button" className="key nextcard__key" onClick={() => pick(s)} aria-label={`Avaliação ${relativeDay(s.start)} às ${fmtTime.format(s.start)}`}>
+                    <span>{cap(fmtWeekdayShort.format(s.start).replace(".", ""))}</span>
+                    <span className="time">{fmtTime.format(s.start)}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </>
+      )}
+    </div>
   );
 }
