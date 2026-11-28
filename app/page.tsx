@@ -5,7 +5,8 @@ import Link from "next/link";
 import "@/styles/site.css";
 import "@/styles/chat.css";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
-import { BookingDesk, NextSlotCard, type Pick } from "@/components/Booking";
+import { BookingDesk, type Pick } from "@/components/Booking";
+import { CLINIC } from "@/lib/clinic";
 import { ChatPhone } from "@/components/ChatPhone";
 
 export default function Site() {
@@ -22,21 +23,31 @@ export default function Site() {
       <SiteHeader current="inicio" />
 
       <main id="conteudo">
-        <section className="hero" id="topo">
+        <section className="hero hero--inst" id="topo">
           <div className="hero__light" aria-hidden="true"><i /><i /><i /><i /></div>
-          <div className="container hero__grid">
+          <div className="container">
             <div className="hero__copy">
-              <h1>Sua consulta marcada em um minuto.</h1>
-              <p className="lead">Escolha um horário livre ou fale com a gente pelo WhatsApp.</p>
+              <h1>Odontologia com hora marcada e sem espera.</h1>
+              <p className="lead">Clínica geral, estética e implantes em {CLINIC.city.split(",")[0]}.</p>
               <div className="hero__actions">
-                <a className="btn btn--primary" href="#agendar">Ver todos os horários</a>
-                <a className="btn" href="#whatsapp">Conversar no WhatsApp</a>
+                <a className="btn btn--primary" href="#agendar">Marcar consulta</a>
+                <a className="btn" href="#whatsapp">Falar no WhatsApp</a>
               </div>
-              <p className="hero__note">A primeira avaliação não tem custo.</p>
             </div>
-            <div className="hero__tray">
-              <NextSlotCard onPick={choose} />
-            </div>
+            <ul className="perks">
+              <li className="perks__item" style={{ "--t": "var(--p-thu)" } as React.CSSProperties}>
+                <strong>Avaliação sem custo</strong>
+                <span>A primeira consulta é por nossa conta.</span>
+              </li>
+              <li className="perks__item" style={{ "--t": "var(--p-fri)" } as React.CSSProperties}>
+                <strong>Agenda online em tempo real</strong>
+                <span>Você vê os horários livres e escolhe o seu.</span>
+              </li>
+              <li className="perks__item" style={{ "--t": "var(--p-tue)" } as React.CSSProperties}>
+                <strong>WhatsApp a qualquer hora</strong>
+                <span>Tire dúvidas e marque até de madrugada.</span>
+              </li>
+            </ul>
           </div>
         </section>
 
